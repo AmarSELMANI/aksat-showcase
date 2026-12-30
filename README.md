@@ -1,6 +1,6 @@
 # Aksat
 
-**Installment sales for Algerian shops, from the storefront to the last payment.**
+**Installment sales for shops, from the storefront to the last payment.**
 
 Many shops sell appliances and phones in monthly installments, and follow them on paper. Aksat gives them a store where every price reads by the month, and a back office that works out the schedules, records the payments and shows who is late.
 
@@ -32,13 +32,13 @@ This repository presents the project. The source code is private; I'm happy to w
 
 ## The hard part: money that always adds up
 
-- **Whole dinars only.** The last month absorbs the rounding, so a schedule always equals the financed amount.
+- **Exact to the cent.** Amounts are stored as whole cents. The last month absorbs the rounding, so a schedule always equals the financed amount.
 - **Nothing is erased.** A returned check is reversed with its reason. Contract, payment and price changes go to a journal.
 - **The oldest month is paid first,** recomputed from the payments that stand.
 - **Prices are read again on the server.** What the browser sends is never trusted.
 - **Four roles** (owner, manager, sales, cashier), enforced by the database itself through row level security. The interface only hides the buttons.
 
-28 automated tests check these rules on a real PostgreSQL engine at every change.
+31 automated tests check these rules on a real PostgreSQL engine at every change.
 
 ## Built with
 
@@ -46,7 +46,7 @@ Next.js · React · TypeScript · Supabase (PostgreSQL, Auth, Storage, Realtime)
 
 ## Known limits
 
-- It runs on an example shop, with example data. No shop uses it in production yet.
+- It runs on an example shop in Messina, Italy, with prices in euros and example data. No shop uses it in production yet.
 - No online payment yet.
 - The back office is in French only.
 
